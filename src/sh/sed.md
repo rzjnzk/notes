@@ -1,0 +1,1 @@
+Basic versions of sed do not support, for example, `q5`, they only support `q`.
