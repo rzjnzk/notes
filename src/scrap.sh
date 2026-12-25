@@ -1,3 +1,6 @@
+# Author: Robert Zack Jaidyn Norris-Karr <https://github.com/rzjnzk>
+# Copyright (c) 2026 Robert Zack Jaidyn Norris-Karr
+
 # Print help and exit if a help flag was supplied.
 test -n "$(printf -- "${_script_args}" | sed -n "/^--help$/ p ; /^-h$/ p")" &&
     cat "${_script_path}/${_script_name}" |

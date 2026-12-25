@@ -1,0 +1,60 @@
+name: Validate notes
+
+on:
+    push:
+        branches:
+            - master
+            - main
+    pull_request:
+        branches:
+            - master
+            - main
+
+permissions:
+    contents: read
+
+jobs:
+    validate:
+        name: Authorship, links, and Markdown lint
+        runs-on: ubuntu-latest
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Validate authorship, third-party licences, and links
+              env:
+                  GITHUB_EVENT_NAME: ${{ github.event_name }}
+                  GITHUB_BASE_REF: ${{ github.base_ref }}
+                  GITHUB_ACTOR: ${{ github.event.pull_request.user.login || github.actor }}
+                  GITHUB_REPOSITORY_OWNER: ${{ github.repository_owner }}
+              run: npm run validate:notes
+
+            # Advisory until legacy notes and MD013/MD033 preferences are settled in .markdownlint.json.
+            - name: Lint Markdown files (advisory)
+              continue-on-error: true
+              env:
+                  GITHUB_EVENT_NAME: ${{ github.event_name }}
+                  GITHUB_BASE_REF: ${{ github.base_ref }}
+              run: |
+                  if [ "${GITHUB_EVENT_NAME}" = "pull_request" ] && [ -n "${GITHUB_BASE_REF}" ]; then
+                      mapfile -t changed_md < <(git diff --name-only --diff-filter=AM "origin/${GITHUB_BASE_REF}...HEAD" -- '*.md')
+                      if [ "${#changed_md[@]}" -eq 0 ]; then
+                          echo "No Markdown files added or modified in this pull request."
+                          exit 0
+                      fi
+                      npx markdownlint-cli2 "${changed_md[@]}"
+                  else
+                      npm run lint:md
+                  fi

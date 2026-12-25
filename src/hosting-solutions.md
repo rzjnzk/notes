@@ -1,5 +1,7 @@
 # Hosting Solutions
 
+<!-- TODO: Verify IP origin and add an authorship/copyright notice or attribution; content appears derived from AI-drafted notes. -->
+
 # TODO: Reorder and nest appropriately, and remove unnecessary entries and their information.
 - **Static Hosting** and **Dynamic Hosting**: These hosting types are optimized for hosting static and dynamic websites, respectively. Static hosting often includes features such as content delivery networks, or CDNs, and caching; while dynamic hosting includes server-side scripting and database integration.
 

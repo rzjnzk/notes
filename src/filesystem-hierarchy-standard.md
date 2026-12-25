@@ -1,7 +1,14 @@
 # Filesystem Hierarchy Standard (FHS)
 
-Source: [Wikipedia](https://en.wikipedia.org/wiki/Filesystem_Hierarchy_Standard)
+<!-- BEGIN authorship -->
+**Source:** [Wikipedia: Filesystem Hierarchy Standard](../licences/wikipedia-fhs/README.md)
+<!-- Copyright Contributors to Wikimedia projects; licensed under CC-BY-SA-4.0. -->
+<!-- END authorship -->
 
+<!-- TODO: Verify accuracy, licence terms, and excerpt scope of this attribution against ../licences/wikipedia-fhs/README.md; see ../licences/README.md#attribution-disclaimer. -->
+<!-- TODO: Verify IP origin of the AI-generated section below and merge or replace as appropriate. -->
+
+<!-- BEGIN source: wikipedia-fhs -->
 The Filesystem Hierarchy Standard (FHS) is a reference describing the conventions used for the layout of Unix-like systems. It has been made popular by its use in Linux distributions, but it is used by other Unix-like systems as well. It is maintained by the Linux Foundation. The latest version is 3.0, released on 3 June 2015.
 
 ## Directory structure
@@ -186,6 +193,7 @@ Modern Linux distributions include a `/run` directory as a temporary filesystem 
 ## History
 
 FHS was created as the FSSTND (short for "Filesystem Standard"), largely based on similar standards for other Unix-like operating systems. Notable examples are these: the hier(7) description of file system layout, which has existed since the release of Version 7 Unix (in 1979); the SunOS filesystem(7) and its successor, the Solaris filesystem(7).
+<!-- END source: wikipedia-fhs -->
 
 # AI OUTPUT
 

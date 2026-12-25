@@ -1,3 +1,11 @@
+<!-- BEGIN authorship -->
+**Source:** [Linux `man-pages`—`dir_colors(5)`](../licences/linux-man-pages-dir-colors/README.md)
+<!-- Copyright 2001 Martin Schulze; Copyright the authors of the Linux man-pages project; licensed under GPL-2.0-or-later. -->
+<!-- END authorship -->
+
+<!-- TODO: Verify accuracy, licence terms, and excerpt scope of this attribution against ../licences/linux-man-pages-dir-colors/README.md; see ../licences/README.md#attribution-disclaimer. -->
+
+<!-- BEGIN source: linux-man-pages-dir-colors -->
 https://linux.die.net/man/5/dir_colors
 
 ISO 6429 (ANSI) color sequences
@@ -38,3 +46,4 @@ SOCK     33      Socket
 BLK      44;37   Block device
 CHR      44;37   Character device
 EXEC     35      Executable file
+<!-- END source: linux-man-pages-dir-colors -->

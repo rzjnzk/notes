@@ -1,0 +1,17 @@
+{
+    "name": "rzjnzk-notes",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "lint:md": "markdownlint-cli2 \"**/*.md\" \"!node_modules/**\" \"!docs/.vitepress/**\" \"!licences/**/*.txt\"",
+        "validate:notes": "node .github/scripts/validate-notes.mjs",
+        "validate": "npm run validate:notes && npm run lint:md",
+        "docs:dev": "vitepress dev docs",
+        "docs:build": "vitepress build docs",
+        "docs:preview": "vitepress preview docs"
+    },
+    "devDependencies": {
+        "markdownlint-cli2": "^0.17.2",
+        "vitepress": "^1.6.3"
+    }
+}

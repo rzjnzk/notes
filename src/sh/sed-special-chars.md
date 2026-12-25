@@ -1,3 +1,5 @@
+<!-- TODO: Verify IP origin and add an authorship/copyright notice or attribution; content appears AI-drafted. -->
+
 Creating an exhaustive list of all special characters for `sed`'s LHS (regex) and RHS (replacement) across all implementations (GNU `sed`, BSD `sed`, POSIX-compliant `sed`, etc.) is complex, but here's the most complete list possible:
 
 ---

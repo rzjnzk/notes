@@ -1,3 +1,5 @@
+<!-- TODO: Verify IP origin and add an authorship/copyright notice or attribution; file is marked AI-generated. -->
+
 ---
 
 There isn't a single definitive list that encompasses every single server hosting type and category out there.  However, there are a number of well-respected resources that can give you a comprehensive overview of the most common types.

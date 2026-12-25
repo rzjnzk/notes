@@ -1,3 +1,5 @@
+<!-- TODO: Verify IP origin and add an authorship/copyright notice or attribution; file notes AI-generated content. -->
+
 TODO: Fact check this file since some information was AI-generated.
 TODO: Consider reordering to improve clarity.
 TODO: Check for any missing redirection examples.

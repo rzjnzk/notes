@@ -1,3 +1,5 @@
+<!-- TODO: Verify IP origin and add an authorship/copyright notice or attribution; file notes AI-generated content. -->
+
 TODO: Fact check this file since some information was AI-generated.
 
 In **UNIX Version 7 (1979)**, the `case` statement in the **Bourne shell** supports basic pattern matching using **shell wildcards**. Its capabilities are limited compared to modern shells like Bash. Here's a breakdown of what it can do:

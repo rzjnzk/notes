@@ -1,3 +1,5 @@
+<!-- TODO: Verify IP origin and add an authorship/copyright notice or attribution; content appears AI-drafted. -->
+
 ## Building a Dual-PC KVM Setup for Seamless Switching Between Windows and Linux
 
 ### Hardware Recommendations (2026)

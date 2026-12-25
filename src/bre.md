@@ -1,3 +1,11 @@
+<!-- BEGIN authorship -->
+**Source:** [GNU `sed` manual—BRE syntax](../licences/gnu-sed-manual/README.md)
+<!-- Copyright (C) 2000–2026 Free Software Foundation, Inc.; licensed under GFDL-1.3-or-later. -->
+<!-- END authorship -->
+
+<!-- TODO: Verify accuracy, licence terms, and excerpt scope of this attribution against ../licences/gnu-sed-manual/README.md; see ../licences/README.md#attribution-disclaimer. -->
+
+<!-- BEGIN source: gnu-sed-manual -->
 <https://www.gnu.org/software/sed/manual/html_node/BRE-syntax.html>
 
 5.3 Overview of basic regular expression syntax
@@ -111,3 +119,4 @@ Examples:
 
 ‘^.\{15\}A’
     This matches the start of a string that contains 16 characters, the last of which is an ‘A’.
+<!-- END source: gnu-sed-manual -->

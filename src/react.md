@@ -1,5 +1,7 @@
 # React State Management: Combined vs Separate States
 
+<!-- TODO: Verify IP origin and add an authorship/copyright notice or attribution; content appears AI-drafted. -->
+
 ## Combined State Objects: Considerations
 
 ### Advantages

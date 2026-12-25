@@ -1,3 +1,5 @@
+<!-- TODO: Verify IP origin and add an authorship/copyright notice or attribution; file notes AI-generated content. -->
+
 TODO: Fact check this file since some information was AI-generated.
 
 The `--hyperlink` option in `eza` adds clickable links in terminal environments that support hyperlinks, such as some modern terminal emulators. If you want to implement similar functionality in your POSIX script, you can use ANSI escape codes that some terminal emulators recognize to create hyperlinks.

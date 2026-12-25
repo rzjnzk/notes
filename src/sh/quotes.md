@@ -1,5 +1,7 @@
 # Quotes
 
+<!-- TODO: Verify IP origin and add an authorship/copyright notice or attribution; file notes AI-generated content. -->
+
 TODO: AI generated. Verify whether exhaustive and correct.
 
 ## Double Quotes

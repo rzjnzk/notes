@@ -1,5 +1,7 @@
 # Optional Chaining Operator (`?.`)
 
+<!-- TODO: Verify IP origin and add an authorship/copyright notice or attribution; content appears partially AI-drafted. -->
+
 The optional chaining operator (`?.`) is a feature in JavaScript that allows you to safely access deeply nested properties of an object without having to explicitly check if each reference in the chain is valid. If any reference in the chain is `null` or `undefined`, the expression short-circuits and returns `undefined` instead of throwing an error.
 
 Using the optional chaining operator will interfere with standard find and replace editor features.

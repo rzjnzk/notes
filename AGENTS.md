@@ -31,3 +31,54 @@ Instructions for any AI agent working in this repository.
 Never edit, create, move, rename, or delete anything in this repository, and never commit or push, without asking the repository owner first and receiving approval. Reading is fine.
 
 Before any change, fetch and check the remote. If local and remote have diverged, never merge automatically: show the repository owner the differences from the merge base and ask how to resolve them.
+
+<!-- BEGIN STANDING INSTRUCTIONS — DO NOT EDIT DURING ROUTINE WORK -->
+
+## Standing instructions
+
+> **Do not edit during routine work:** Preserve the rules between `BEGIN STANDING INSTRUCTIONS` and `END STANDING INSTRUCTIONS` verbatim unless the repository owner explicitly asks to change them.
+
+### Strict public-visibility boundary
+
+- Everything in this repository—including `AGENTS.md`—is public. Never record sensitive data, private details, or details of private projects or ideas the repository owner may wish to monetise in the future, even when early stages of an idea are already public.
+- Whenever there is any doubt about whether a detail belongs in this public repository, stop and ask the repository owner first.
+- If you have access to the companion private repository referenced in the protected section above, check its private guidance for `notes` before adding cross-project details.
+
+### Authorship, copyright, and attribution
+
+- Follow `CONTRIBUTING.md` for every Markdown note under `src/`:
+  - Place an authorship block delimited by `<!-- BEGIN authorship -->` and `<!-- END authorship -->` immediately after the top-level `#` heading if present, or at line 1 otherwise.
+  - Use `**Author:** [Robert Zack Jaidyn Norris-Karr](https://github.com/rzjnzk)` followed on the next line by `<!-- Copyright (c) YYYY–YYYY Robert Zack Jaidyn Norris-Karr -->`—or a single year when created and last modified in the same year—for original notes by the repository owner. Update the end year when modifying the owner's existing original notes.
+  - For AI-generated, mixed, or uncertain notes where ownership is not clear, add a `<!-- TODO: ... -->` comment prompting IP verification rather than asserting authorship.
+  - Store third-party attribution and required licence texts under root `licences/<source-slug>/`—never under `src/`—and delimit third-party excerpts with `<!-- BEGIN source: <source-slug> -->` and `<!-- END source: <source-slug> -->`.
+
+### Keep repository context current
+
+- Maintain the `LIVING ARCHITECTURE & ROADMAP` section below as work lands so any future agent starting in a fresh session has accurate context about `notes` without relying on prior chat history.
+
+<!-- END STANDING INSTRUCTIONS — DO NOT EDIT DURING ROUTINE WORK -->
+
+<!-- BEGIN LIVING ARCHITECTURE & ROADMAP — KEEP UPDATED -->
+
+## Architecture and roadmap
+
+### Current setup
+
+- **Notes content:** All reference notes live under `src/`.
+- **Third-party licences:** Upstream attribution records and full licence texts live under `licences/<source-slug>/` and are indexed in `licences/README.md`.
+- **Linting and CI validation:** `.markdownlint.json` disables `MD041` and configures `MD024` with `siblings_only: true`. `.github/workflows/validate.yml` runs `markdownlint-cli2` and `.github/scripts/validate-notes.mjs` on pull requests and pushes to `master` and `main`.
+- **GitHub Pages:** Built with VitePress from `docs/` via `.github/workflows/pages.yml`, serving root `README.md` as the home page, generating an expandable sidebar automatically from `src/`, supporting GFM and Shiki highlighting, and defaulting to dark theme while respecting the visitor's system preference.
+
+### Deferred decisions
+
+- **Repository-wide licence:** Intentionally deferred for now. Options to revisit with the repository owner: keep All Rights Reserved, or adopt `CC BY-SA 4.0` or `CC BY-NC-SA 4.0` for original notes paired with `MIT` for scripts and tooling—while third-party excerpts remain under their upstream licences in `licences/`.
+- **Line-level IP transparency:** Currently implemented with `<!-- BEGIN source: <slug> -->` and `<!-- END source: <slug> -->` HTML comments. Future alternatives to revisit if legally sound include recording IP line ranges in commit messages or isolating third-party excerpt additions into dedicated commits.
+
+### Planned milestones and future enhancements
+
+- **Milestone 2—POSIX `sh` quick-reference CLI and installer:** Add root wrappers `install.sh` and `uninstall.sh` delegating to `scripts/install.sh` and `scripts/uninstall.sh`, shared utilities in `scripts/utils/`—including command-name collision checks across `PATH`, builtins, and installed package managers—immutable symlink `bin/n` pointing to `../scripts/notes-reader.sh`, interactive fullscreen fuzzy search, terminal Markdown rendering matching the owner's VS Code heading hierarchy—`#e06c75` bold with tint background for H1 and H2, `#d19a66` with tint background for H3, and `#d19a66` for H4–H6—aligned Markdown tables, and progressive optional syntax-highlighting dependency prompts.
+- **Milestone 3—Standalone POSIX `sh` guided merge tool and repo workflow:** Add standalone `scripts/gitmerge.sh` with resumable state in `$(git rev-parse --git-dir)/gitmerge/`, catch-all and per-file resolution, `!` shell escape, and a `notes` update and pull-request workflow.
+- **Future CLI enhancements:** Configurable defaults and flags—such as plain output without highlighting, heading-only highlighting, and opening selected notes in an editor instead of printing to standard output—plus hybrid filename-first then content fuzzy search displaying matched sections alongside their ancestor heading hierarchy, an optional future native Rust implementation if POSIX `sh` content search proves too slow, and future Windows or WSL setup support.
+- **Future external installer integration:** Once the `notes` CLI and installer scripts are mature, evaluate integrating or offloading installation and dependency management into GitHub repository ID `178551631`. Always resolve the repository's current owner and name via `gh api repositories/178551631` and confirm with the repository owner before taking any action.
+
+<!-- END LIVING ARCHITECTURE & ROADMAP — KEEP UPDATED -->

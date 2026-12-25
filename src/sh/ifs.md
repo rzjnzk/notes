@@ -1,3 +1,5 @@
+<!-- TODO: Verify IP origin and add an authorship/copyright notice and CC-BY-SA attribution if retaining Stack Overflow snippet. -->
+
 ## IFS
 
 `IFS` (Internal Field Separator) is a reserved shell variable in Unix-like systems that defines the character or characters used for word splitting, for example for the `read` command or a for-in loop.

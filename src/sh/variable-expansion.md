@@ -1,3 +1,5 @@
+<!-- TODO: Verify IP origin and add an authorship/copyright notice and Wikibooks CC-BY-SA attribution if applicable; file notes partially AI-sourced content. -->
+
 TODO: Partially sourced from AI, fact check.
 
 https://en.wikibooks.org/wiki/Bourne_Shell_Scripting/Variable_Expansion

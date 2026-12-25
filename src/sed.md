@@ -1,5 +1,10 @@
 # sed
 
+<!-- BEGIN authorship -->
+**Author:** [Robert Zack Jaidyn Norris-Karr](https://github.com/rzjnzk)
+<!-- Copyright (c) 2026 Robert Zack Jaidyn Norris-Karr -->
+<!-- END authorship -->
+
 TODO: Check accuracy of information.
 TODO: Make explanations clearer if needed.
 TODO: Make notes on portability.

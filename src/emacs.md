@@ -1,3 +1,5 @@
+<!-- TODO: Verify IP origin and add an authorship/copyright notice or attribution; file mixes personal notes with AI-generated excerpts. -->
+
 ## Doom Emacs: Bookmarks/links/commandss on default initial doom emacs page
 
 Recently opened files: SPC f r

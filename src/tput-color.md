@@ -1,5 +1,7 @@
 # `tput`
 
+<!-- TODO: Verify IP origin and add an authorship/copyright notice or upstream attribution for these tput capability descriptions. -->
+
 ## Color Capabilities
 
 tput setab [1-7] - Set a background color using ANSI escape.

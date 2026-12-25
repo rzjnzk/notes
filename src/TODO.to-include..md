@@ -1,3 +1,5 @@
+<!-- TODO: Verify IP origin and add an authorship/copyright notice or third-party source attribution; content appears AI-drafted. -->
+
 Short answer: **JSON-LD itself is necessary** (it's a Google/schema.org standard, not a framework thing). But **Next.js has no built-in helper** — you emit it yourself.
 
 ## What Next.js *does* have built-in
