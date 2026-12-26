@@ -51,8 +51,10 @@ _config_dir="${XDG_CONFIG_HOME:-${HOME}/.config}/notes-cli"
 _manifest_file="${_config_dir}/manifest"
 
 _block_uuid="23d8c865-6e1d-4046-9dd0-294b84fce5e1"
-_block_begin="# BEGIN rzjnzk-notes-cli ${_block_uuid}"
-_block_end="# END rzjnzk-notes-cli ${_block_uuid}"
+_block_begin="# BEGIN ${_block_uuid}"
+_block_end="# END ${_block_uuid}"
+_legacy_block_begin="# BEGIN rzjnzk-notes-cli ${_block_uuid}"
+_legacy_block_end="# END rzjnzk-notes-cli ${_block_uuid}"
 
 # shellcheck source=scripts/utils/term.sh
 \. "${_utils_dir}/term.sh"
@@ -192,7 +194,7 @@ do
     if
         test -f "${_std_rc}"
     then
-        _found_blk="$(sed -n "/^${_block_begin}\$/p" -- "${_std_rc}")"
+        _found_blk="$(sed -n -e "/^${_block_begin}\$/p" -e "/^${_legacy_block_begin}\$/p" -- "${_std_rc}")"
 
         if
             test -n "${_found_blk}"
@@ -265,7 +267,10 @@ while
     IFS="" read -r _rc_path
 do
     _rc_clean="${_tmpdir}/rc_clean.tmp"
-    sed "/^${_block_begin}\$/,/^${_block_end}\$/d" -- "${_rc_path}" > "${_rc_clean}"
+    sed \
+        -e "/^${_block_begin}\$/,/^${_block_end}\$/d" \
+        -e "/^${_legacy_block_begin}\$/,/^${_legacy_block_end}\$/d" \
+        -- "${_rc_path}" > "${_rc_clean}"
     cp -- "${_rc_clean}" "${_rc_path}"
     printf "%s\n" "${_t_f_green}Cleaned:${_t_reset} Removed block from \`${_rc_path}\`."
 done \

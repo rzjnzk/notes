@@ -60,8 +60,10 @@ _config_dir="${XDG_CONFIG_HOME:-${HOME}/.config}/notes-cli"
 _manifest_file="${_config_dir}/manifest"
 
 _block_uuid="23d8c865-6e1d-4046-9dd0-294b84fce5e1"
-_block_begin="# BEGIN rzjnzk-notes-cli ${_block_uuid}"
-_block_end="# END rzjnzk-notes-cli ${_block_uuid}"
+_block_begin="# BEGIN ${_block_uuid}"
+_block_end="# END ${_block_uuid}"
+_legacy_block_begin="# BEGIN rzjnzk-notes-cli ${_block_uuid}"
+_legacy_block_end="# END rzjnzk-notes-cli ${_block_uuid}"
 
 # shellcheck source=scripts/utils/term.sh
 \. "${_utils_dir}/term.sh"
@@ -180,7 +182,35 @@ fi
 
 # END Parse options.
 
-# BEGIN Manifest and RC block helpers.
+# BEGIN Manifest and RC block utils.
+
+# Resolve repository URL from Git remote `origin`, falling back to canonical URL.
+_resolve_repo_url()
+(
+    _r_raw=""
+
+    if
+        command -v git > /dev/null 2>&1
+    then
+        _r_raw="$(git -C "${_repo_root}" remote get-url origin 2> /dev/null || :)"
+    fi
+
+    if
+        test -z "${_r_raw}"
+    then
+        printf "%s\n" "https://github.com/rzjnzk/notes"
+
+        exit 0
+    fi
+
+    printf "%s\n" "${_r_raw}" \
+    | sed \
+        "
+            s/^git@\([^:]*\):/https:\/\/\1\//;
+            s/^ssh:\/\/git@\([^\/]*\)\//https:\/\/\1\//;
+            s/\.git$//;
+        "
+)
 
 # Record one managed entry in the uninstall manifest without duplicates.
 _record_manifest()
@@ -213,17 +243,24 @@ _upsert_rc_block()
     _rc_file="${1}"
     _path_expr="${2}"
     _rc_tmp="${_tmpdir}/rc.tmp"
+    _repo_url="$(_resolve_repo_url)"
+    _uninstall_cmd="\"${_repo_root}/uninstall.sh\""
 
     if
         test -f "${_rc_file}"
     then
-        sed "/^${_block_begin}\$/,/^${_block_end}\$/d" -- "${_rc_file}" > "${_rc_tmp}"
+        sed \
+            -e "/^${_block_begin}\$/,/^${_block_end}\$/d" \
+            -e "/^${_legacy_block_begin}\$/,/^${_legacy_block_end}\$/d" \
+            -- "${_rc_file}" > "${_rc_tmp}"
     else
         : > "${_rc_tmp}"
     fi
 
-    printf "\n%s\n%s\n%s\n" \
+    printf "\n%s\n%s\n%s\n%s\n%s\n" \
         "${_block_begin}" \
+        "# Source: ${_repo_url}" \
+        "# To uninstall, run \`${_uninstall_cmd}\`" \
         "${_path_expr}" \
         "${_block_end}" >> "${_rc_tmp}"
 
@@ -246,7 +283,7 @@ _dir_in_path()
     exit 1
 )
 
-# END Manifest and RC block helpers.
+# END Manifest and RC block utils.
 
 # BEGIN Interactive installation workflow.
 
