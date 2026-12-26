@@ -24,6 +24,28 @@ Concise technical reference and cheat-sheet notes structured for quick lookup at
 - [Third-Party Licences and Attribution Disclaimer](licences/README.md#attribution-disclaimer)
 - [Contributing Guide](CONTRIBUTING.md)
 
+## Command-Line Quick Reference
+
+Install the POSIX `sh` quick-reference CLI interactively with `./install.sh`, or reverse the installation with `./uninstall.sh`:
+
+```sh
+./install.sh
+```
+
+Once installed—using the default `n` command or a custom name chosen during setup—print any note cleanly from the terminal without authorship blocks, HTML comments, or single-note titles:
+
+```sh
+n --tree
+n git
+n sh/logging --authorship --comments --title
+n git github
+n --plain git
+n --headings-only git
+n --editor git
+```
+
+Interactive fuzzy browsing—running `n` with no arguments on a terminal—and content search via `n --search <query>` delegate to the optional standalone `dir-file-search` command when installed on `PATH`, and offer a guided install prompt or degrade cleanly to built-in `--tree` listing and exact-path lookup when absent.
+
 ## External Resources
 
 - [GitHub Markdown Docs](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#relative-links)
