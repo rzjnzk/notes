@@ -46,6 +46,24 @@ n --editor git
 
 Interactive fuzzy browsing—running `n` with no arguments on a terminal—and content search via `n --search <query>` delegate to the optional standalone `dir-file-search` command when installed on `PATH`, and offer a guided install prompt or degrade cleanly to built-in `--tree` listing and exact-path lookup when absent.
 
+## Repository Management and Guided Merge
+
+Run `./manage.sh` with no arguments for a unified interactive menu covering remote sync, guided merging, validation, committing, pull-request or push publishing, highlighter checks, and CLI installation or removal:
+
+```sh
+./manage.sh
+./manage.sh status
+./manage.sh sync
+./manage.sh validate
+./manage.sh update
+```
+
+When local and remote branches have diverged, `./manage.sh` launches `scripts/gitmerge.sh`, a standalone POSIX `sh` guided-REPL merge utility that also works in any other Git repository:
+
+```sh
+./scripts/gitmerge.sh --repo /path/to/any-repo
+```
+
 ## External Resources
 
 - [GitHub Markdown Docs](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#relative-links)
