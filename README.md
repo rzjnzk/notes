@@ -48,17 +48,17 @@ Interactive fuzzy browsing—running `n` with no arguments on a terminal—and c
 
 ## Repository Management and Guided Merge
 
-Run `./manage.sh` with no arguments for a unified interactive menu covering remote sync, guided merging, validation, committing, pull-request or push publishing, highlighter checks, and CLI installation or removal:
+Run `./manage.sh` with no arguments for a unified interactive entrypoint delegating to `scripts/pr.sh`, `scripts/gitmerge.sh`, `scripts/install.sh`, `scripts/uninstall.sh`, validation, and highlighter checks:
 
 ```sh
 ./manage.sh
 ./manage.sh status
 ./manage.sh sync
 ./manage.sh validate
-./manage.sh update
+./manage.sh pr
 ```
 
-When local and remote branches have diverged, `./manage.sh` launches `scripts/gitmerge.sh`, a standalone POSIX `sh` guided-REPL merge utility that also works in any other Git repository:
+When local and remote branches have diverged, `./manage.sh` and `scripts/pr.sh` launch `scripts/gitmerge.sh`, a standalone POSIX `sh` guided-REPL merge utility that also works in any other Git repository:
 
 ```sh
 ./scripts/gitmerge.sh --repo /path/to/any-repo

@@ -50,7 +50,7 @@ _utils_dir="${_script_dir}/utils"
 _config_dir="${XDG_CONFIG_HOME:-${HOME}/.config}/notes-cli"
 _manifest_file="${_config_dir}/manifest"
 
-_block_uuid="9f7d6e3a-2b8a-4e11-8c9d-4d21a8c3e701"
+_block_uuid="23d8c865-6e1d-4046-9dd0-294b84fce5e1"
 _block_begin="# BEGIN rzjnzk-notes-cli ${_block_uuid}"
 _block_end="# END rzjnzk-notes-cli ${_block_uuid}"
 
