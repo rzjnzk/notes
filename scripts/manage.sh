@@ -12,8 +12,9 @@
 #     on a terminal) or directly to the repository's dedicated scripts:
 #         update, pr    Delegate to `scripts/pr.sh` (sync, validate, commit,
 #                       and publish via PR or direct push).
-#         sync          Fetch remote and fast-forward or launch `gitmerge.sh`.
-#         merge         Delegate directly to `scripts/gitmerge.sh`.
+#         sync          Fetch remote and fast-forward or launch
+#                       `scripts/utils/gitmerge.sh`.
+#         merge         Delegate directly to `scripts/utils/gitmerge.sh`.
 #         status        Show branch sync state, validator status, and detected
 #                       syntax highlighters.
 #         validate      Run local note validation checks.
@@ -34,9 +35,10 @@
 #
 # DEPENDENCIES
 #     - POSIX-compliant shell.
-#     - `scripts/pr.sh`, `scripts/gitmerge.sh`, `scripts/install.sh`,
-#       `scripts/uninstall.sh`, `scripts/utils/term.sh`,
-#       `scripts/utils/render-md.sh`, `scripts/utils/git-repo.sh`.
+#     - `scripts/pr.sh`, `scripts/install.sh`, `scripts/uninstall.sh`,
+#       `scripts/utils/gitmerge.sh`, `scripts/utils/term.sh`,
+#       `scripts/utils/render-md.sh`, `scripts/utils/menu-select.sh`,
+#       `scripts/utils/validate-notes.sh`, `scripts/utils/git-sync.sh`.
 #
 # AUTHORS
 #     Robert Zack Jaidyn Norris-Karr <https://github.com/rzjnzk>
@@ -61,15 +63,19 @@ set -e
 _script_dir="$(cd -- "$(dirname -- "${0}")" && pwd)"
 _repo_root="$(cd -- "${_script_dir}/.." && pwd)"
 _utils_dir="${_script_dir}/utils"
-_gitmerge_bin="${_script_dir}/gitmerge.sh"
+_gitmerge_bin="${_utils_dir}/gitmerge.sh"
 _pr_bin="${_script_dir}/pr.sh"
 
 # shellcheck source=scripts/utils/term.sh
 \. "${_utils_dir}/term.sh"
 # shellcheck source=scripts/utils/render-md.sh
 \. "${_utils_dir}/render-md.sh"
-# shellcheck source=scripts/utils/git-repo.sh
-\. "${_utils_dir}/git-repo.sh"
+# shellcheck source=scripts/utils/menu-select.sh
+\. "${_utils_dir}/menu-select.sh"
+# shellcheck source=scripts/utils/validate-notes.sh
+\. "${_utils_dir}/validate-notes.sh"
+# shellcheck source=scripts/utils/git-sync.sh
+\. "${_utils_dir}/git-sync.sh"
 
 # END Locate paths and load shared modules.
 
@@ -134,7 +140,7 @@ cd -- "${_repo_root}"
 
 # END Parse options and subcommand.
 
-# BEGIN Entrypoint dispatch helpers.
+# BEGIN Entrypoint dispatch utils.
 
 # Build forwarded option arguments for `scripts/pr.sh`.
 _run_pr_script()
@@ -159,7 +165,7 @@ _run_pr_script()
 # Show repository sync, highlighter, and validation status.
 _cmd_status()
 {
-    _branch="$(_lib_git__detect_branch)"
+    _branch="$(_lib_gitsync__detect_branch)"
 
     if
         test "${_is_no_fetch}" != "true" \
@@ -186,10 +192,10 @@ _cmd_status()
         "${_gitmerge_bin}" --repo "${_repo_root}" --remote "${_remote}" --branch "${_branch}" --no-fetch --status
     fi
 
-    _lib_git__run_validation "${_repo_root}" || :
+    _lib_val__run_local "${_repo_root}" || :
 }
 
-# END Entrypoint dispatch helpers.
+# END Entrypoint dispatch utils.
 
 # BEGIN Dispatch interactive menu or direct subcommand.
 
@@ -233,7 +239,7 @@ then
         elif
             test "${_lib_menu__choice}" = "2"
         then
-            _lib_git__sync_remote "${_repo_root}" "${_remote}" "$(_lib_git__detect_branch)" "${_is_no_fetch}" "${_gitmerge_bin}" || :
+            _lib_gitsync__sync_remote "${_repo_root}" "${_remote}" "$(_lib_gitsync__detect_branch)" "${_is_no_fetch}" "${_gitmerge_bin}" || :
         elif
             test "${_lib_menu__choice}" = "3"
         then
@@ -241,7 +247,7 @@ then
         elif
             test "${_lib_menu__choice}" = "4"
         then
-            _lib_git__run_validation "${_repo_root}" || :
+            _lib_val__run_local "${_repo_root}" || :
         elif
             test "${_lib_menu__choice}" = "5"
         then
@@ -275,7 +281,7 @@ then
 elif
     test "${_subcmd}" = "validate"
 then
-    _lib_git__run_validation "${_repo_root}"
+    _lib_val__run_local "${_repo_root}"
 
     exit 0
 elif
@@ -287,7 +293,7 @@ then
 elif
     test "${_subcmd}" = "sync"
 then
-    _lib_git__sync_remote "${_repo_root}" "${_remote}" "$(_lib_git__detect_branch)" "${_is_no_fetch}" "${_gitmerge_bin}"
+    _lib_gitsync__sync_remote "${_repo_root}" "${_remote}" "$(_lib_gitsync__detect_branch)" "${_is_no_fetch}" "${_gitmerge_bin}"
 
     exit 0
 elif

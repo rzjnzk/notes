@@ -8,8 +8,8 @@
 #
 # DESCRIPTION
 #     Reconciles local changes with the remote (via fast-forward or
-#     `scripts/gitmerge.sh`), runs local validation checks, stages and commits
-#     working-tree edits if requested, and publishes commits safely:
+#     `scripts/utils/gitmerge.sh`), runs local validation checks, stages and
+#     commits working-tree edits if requested, and publishes commits safely:
 #         - When authenticated with write access (`permissions.push == true`),
 #           prompts interactively between opening a same-repository pull
 #           request on `origin` (default, with permission-gated CLI merge
@@ -36,8 +36,9 @@
 # DEPENDENCIES
 #     - POSIX-compliant shell.
 #     - `git`, `sed`, `wc`.
-#     - `scripts/gitmerge.sh`, `scripts/utils/term.sh`,
-#       `scripts/utils/git-repo.sh`.
+#     - `scripts/utils/gitmerge.sh`, `scripts/utils/term.sh`,
+#       `scripts/utils/menu-select.sh`, `scripts/utils/github-permissions.sh`,
+#       `scripts/utils/validate-notes.sh`, `scripts/utils/git-sync.sh`.
 #     - Optional `node` for local validation and `gh` for GitHub workflows.
 #
 # AUTHORS
@@ -63,12 +64,18 @@ set -e
 _script_dir="$(cd -- "$(dirname -- "${0}")" && pwd)"
 _repo_root="$(cd -- "${_script_dir}/.." && pwd)"
 _utils_dir="${_script_dir}/utils"
-_gitmerge_bin="${_script_dir}/gitmerge.sh"
+_gitmerge_bin="${_utils_dir}/gitmerge.sh"
 
 # shellcheck source=scripts/utils/term.sh
 \. "${_utils_dir}/term.sh"
-# shellcheck source=scripts/utils/git-repo.sh
-\. "${_utils_dir}/git-repo.sh"
+# shellcheck source=scripts/utils/menu-select.sh
+\. "${_utils_dir}/menu-select.sh"
+# shellcheck source=scripts/utils/github-permissions.sh
+\. "${_utils_dir}/github-permissions.sh"
+# shellcheck source=scripts/utils/validate-notes.sh
+\. "${_utils_dir}/validate-notes.sh"
+# shellcheck source=scripts/utils/git-sync.sh
+\. "${_utils_dir}/git-sync.sh"
 
 # END Locate paths and load shared modules.
 
@@ -136,7 +143,7 @@ cd -- "${_repo_root}"
 
 # END Parse options.
 
-# BEGIN Pull-request and direct-push workflow helpers.
+# BEGIN Pull-request and direct-push workflow utils.
 
 # Watch the latest GitHub Actions validation run for a pushed branch.
 _watch_branch_ci()
@@ -367,23 +374,23 @@ _run_direct_push()
     fi
 }
 
-# END Pull-request and direct-push workflow helpers.
+# END Pull-request and direct-push workflow utils.
 
 # BEGIN Main publish workflow.
 
-_branch="$(_lib_git__detect_branch)"
+_branch="$(_lib_gitsync__detect_branch)"
 
 if
     test "${_is_no_sync}" != "true"
 then
-    _lib_git__sync_remote "${_repo_root}" "${_remote}" "${_branch}" "${_is_no_fetch}" "${_gitmerge_bin}"
+    _lib_gitsync__sync_remote "${_repo_root}" "${_remote}" "${_branch}" "${_is_no_fetch}" "${_gitmerge_bin}"
 fi
 
 if
     test "${_is_no_validate}" != "true"
 then
     if
-        ! _lib_git__run_validation "${_repo_root}"
+        ! _lib_val__run_local "${_repo_root}"
     then
         exit 1
     fi
@@ -439,7 +446,7 @@ then
 fi
 
 _perm_rc="0"
-_lib_git__can_push_directly "${_remote}" || _perm_rc="$?"
+_lib_ghperm__can_push_directly "${_remote}" || _perm_rc="$?"
 
 # Outside contributor without direct push permission: automate fork + PR.
 if

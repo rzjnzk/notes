@@ -75,6 +75,11 @@ set -e
 _gm_script_dir="$(cd -- "$(dirname -- "${0}")" && pwd)"
 
 if
+    test -f "${_gm_script_dir}/term.sh"
+then
+    # shellcheck source=scripts/utils/term.sh
+    \. "${_gm_script_dir}/term.sh"
+elif
     test -f "${_gm_script_dir}/utils/term.sh"
 then
     # shellcheck source=scripts/utils/term.sh
